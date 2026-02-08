@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>AYO INI APA YALIL</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(270deg,#ff512f,#dd2476,#24c6dc,#514a9d);
+  background-size:400% 400%;
+  animation:bg 10s ease infinite;
+  font-family:Arial;
+}
+@keyframes bg{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.card{
+  background:rgba(255,255,255,0.95);
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 0 20px gold;
+  width:90%;
+  max-width:350px;
+  animation:pop 1s;
+}
+@keyframes pop{
+  from{transform:scale(0.5);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+img{
+  width:140px;
+  height:140px;
+  border-radius:50%;
+  object-fit:cover;
+  border:5px solid #ff4081;
+  margin-bottom:15px;
+}
+
+h1{color:#ff4081;}
+#text{min-height:70px;font-size:18px;}
+
+.hint{
+  margin-top:15px;
+  font-size:14px;
+  color:#666;
+}
+
+/* Confetti */
+.confetti{
+  position:absolute;
+  width:8px;
+  height:8px;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  from{top:-10px;transform:rotate(0deg)}
+  to{top:100vh;transform:rotate(360deg)}
+}
+</style>
+</head>
+<body>
+
+<!-- MUSIK -->
+<audio id="music" loop>
+  <source src="c:\Users\ASUS\Downloads\WhatsApp Video 2026-02-08 at 13.10.30.mp4" type="audio/mpeg">
+</audio>
+
+<div class="card" id="card">
+  <img src="c:\Users\ASUS\Downloads\WhatsApp Image 2026-02-06 at 14.36.26.jpeg" alt="Foto Sahabat">
+  <h1>🎉 Happy Birthday 🎉</h1>
+  <div id="text"></div>
+  <div class="hint">👉 Tap / Geser layar untuk lanjut</div>
+</div>
+
+<script>
+// ===== PLAY MUSIC ON FIRST TAP (agar tidak diblokir browser) =====
+document.body.addEventListener("click", ()=>{
+  document.getElementById("music").play();
+},{once:true});
+
+// ===== NAMA =====
+const name = "Anak PAPI CHIKOO YALIL YALILI";
+
+// ===== PESAN =====
+const messages = [
+  `🎉 Halo ${name}!`,
+  "🎂 Hari ini adalah hari spesial kamu yalil!",
+  "💖 Chiko hanya bisa berdoa untuk kamu 'Semoga selalu sehat dan bahagia'",
+  "✨ Semoga Semua impian kamu di tahun ini dan di tahun-tahun berikutnya bisa segera tercapai",
+  "🎁 Terima kasih selama ini sudah jadi sahabat dan pendengar terbaik Untuk Chiko yah ;) ",
+  "🎆 HAPPY BIRTHDAY ANAK PAPI🎆"
+  
+];
+
+let slideIndex=0;
+let charIndex=0;
+const textDiv=document.getElementById("text");
+
+function typeMessage(){
+  if(charIndex < messages[slideIndex].length){
+    textDiv.innerHTML += messages[slideIndex].charAt(charIndex);
+    charIndex++;
+    setTimeout(typeMessage,60);
+  }
+}
+
+function nextSlide(){
+  textDiv.innerHTML="";
+  charIndex=0;
+  slideIndex++;
+  if(slideIndex >= messages.length) slideIndex=0;
+  typeMessage();
+}
+typeMessage();
+
+// ===== TAP =====
+document.body.addEventListener("click", nextSlide);
+
+// ===== SWIPE =====
+let startX=0;
+document.body.addEventListener("touchstart", e=>{
+  startX = e.touches[0].clientX;
+});
+document.body.addEventListener("touchend", e=>{
+  let endX = e.changedTouches[0].clientX;
+  if(endX - startX > 50){
+    nextSlide();
+  }
+});
+
+// ===== CONFETTI =====
+for(let i=0;i<60;i++){
+  let c=document.createElement("div");
+  c.className="confetti";
+  c.style.left=Math.random()*100+"vw";
+  c.style.backgroundColor=`hsl(${Math.random()*360},100%,50%)`;
+  c.style.animationDuration=(Math.random()*3+2)+"s";
+  document.body.appendChild(c);
+}
+</script>
+
+</body>
+</html>
